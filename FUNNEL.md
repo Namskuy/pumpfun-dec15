@@ -167,3 +167,16 @@ Stage B — harvest, gate shape, circuit breaker:
   worse neighbours), but path dependence is real: several
   single-parameter neighbours swing net by >1 SOL because
   cash/slot sequencing changes which coins get entered.
+
+## Parent verifier fix (2026-12-15)
+
+Independent Verifier (static PASS, conditional on parent sim;
+parent reproduced +2.887863 exactly) flagged: breadth could
+re-buy an already-counted mint, and a same-batch breadth+main
+double-buy could jointly exceed the per-reply cap. Fix: breadth
+skips counted mints and registers its mint as pending. A faster
+breadth pace (elapsed/1800) was tried and rejected: dev fell to
++1.964 (breadth slots blocked main entries). Shipped fix grades
+**+2.929660 SOL**, DD 23.48%, 759 fills, 98 coins/mints,
+98 round trips, interval −3.15..+10.57, net@2x fees +0.902,
+action log cdeed225… (grade-local --driver process, parent).

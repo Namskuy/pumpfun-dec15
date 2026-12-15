@@ -45,9 +45,9 @@ Official kit `grade-local --driver process` on the house dev
 window (the same dataset as the Dec 14 campaign, where our
 one-shot young-coin rider made +0.337 SOL):
 
-- Net PnL **+2.888 SOL** (return +28.9%), max drawdown 23.5%
-- 913 fills, 98 coins, 98 counted round-trip mints (guardrail met)
-- 90% interval −3.18 .. +10.56 SOL; net at 2x fees +0.82 SOL
+- Net PnL **+2.930 SOL** (return +29.3%), max drawdown 23.5%
+- 759 fills, 98 coins, 98 counted round-trip mints (guardrail met)
+- 90% interval −3.15 .. +10.57 SOL; net at 2x fees +0.90 SOL
 - Run twice: exit 0, byte-identical action log
 
 The final is a fresh 6-hour window, so the dev figure does not

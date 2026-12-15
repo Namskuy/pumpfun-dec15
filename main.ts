@@ -332,10 +332,12 @@ function onBatch(batch: any): any[] {
     for (const mint of touched) {
       const c = curves.get(mint);
       if (!c || c.complete || positions.has(mint) || pendingBuyMints.has(mint)) continue;
+      if (counted.has(mint)) continue;
       if (c.real < 1.2 || c.real > 80 || slot - c.created > 6000 || c.creatorDump) continue;
       if (!best || c.real > best.real) best = c;
     }
     if (best && buy(best, 0.012 * LAM)) {
+      pendingBuyMints.add(best.mint);
       meta.set(best.mint, { entrySlot: slot, peak: price(best), lastAdd: slot, lastSell: -99, entries: 1, breadth: true, exiting: false });
       slotsLeft--;
     }
